@@ -1,0 +1,192 @@
+# 💰 Budget Tracker Web App – UI/UX Spec (AI-Ready)
+
+## 🧠 Core Design Philosophy
+
+* Simple first, AI later
+* AI should assist, not dominate
+* Fast input is priority
+* Clean, modern fintech feel
+
+---
+
+## 🏠 Overall Layout
+
+### Desktop
+
+```
+[ Sidebar ] | [ Main Content ] | [ AI Panel (optional) ]
+```
+
+### Mobile
+
+```
+[ Top Bar ]
+[ Main Content ]
+[ Floating + Button ]
+[ Floating AI ✨ Button ]
+[ Bottom Nav ]
+```
+
+---
+
+## 🧭 Navigation (Sidebar)
+
+* Dashboard
+* Transactions
+* Budgets
+* Insights
+* Profile
+
+---
+
+## 🏠 Dashboard
+
+### Top
+
+* Greeting
+* Balance Card (highlight)
+
+### Cards
+
+* Total Balance
+* Monthly Expense
+* Monthly Income
+
+### Middle
+
+* Simple chart
+
+### Bottom
+
+* Recent transactions list
+
+---
+
+## ✨ Smart Input Bar (KEY FEATURE)
+
+Top of dashboard:
+
+```
+[ ✨ Add expense in plain English... ] [ 📷 ]
+```
+
+Examples:
+
+* "200 swiggy"
+* "salary 20000"
+
+👉 This is future AI entry point
+👉 For now, just UI (no function)
+
+---
+
+## ➕ Add Transaction
+
+### Trigger
+
+* Floating "+" button
+
+### Modal
+
+Fields:
+
+* Amount (large input)
+* Type (income/expense toggle)
+* Category
+* Date
+* Note
+
+### Custom Fields
+
+Button: "+ Add Field"
+
+Flow:
+
+* Field Name
+* Value
+
+Example:
+
+* UPI ID → kapil@upi
+
+---
+
+## 🧾 Transactions Page
+
+Top:
+
+* Search
+* Filters
+
+Main:
+
+* List/Table
+
+Row:
+
+* Merchant | Amount | Category | Date
+
+Actions:
+
+* Edit
+* Delete
+
+---
+
+## 📊 Insights Page
+
+* Pie chart (categories)
+* Bar chart (monthly)
+* Summary cards
+
+---
+
+## 🤖 AI Integration (Non-Intrusive)
+
+### 1. Smart Input Bar (Primary)
+
+* Natural language input
+* Image upload icon
+
+### 2. AI Side Panel (Secondary)
+
+* Hidden by default
+* Opens via ✨ button
+* Chat-like interface
+
+### 3. Suggestion Chips
+
+* "Add expense"
+* "View insights"
+
+---
+
+## 🎨 Design System
+
+### Colors
+
+* according to design.md
+
+### Components
+
+* accouding to design.md
+
+---
+
+## ⚡ UX Goals
+
+* Add expense in <5 sec
+* Minimal clicks
+* No clutter
+
+---
+
+## 🧠 Key Decision
+
+❌ Do NOT use chat-first UI
+
+✅ Use:
+
+* Input bar + button (main)
+* Chat panel (optional)
+

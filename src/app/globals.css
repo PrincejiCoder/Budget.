@@ -1,0 +1,50 @@
+@import "tailwindcss";
+
+@theme {
+  --color-surface: #0a0a0a;
+  --color-surface-container-low: #141414;
+  --color-surface-container-lowest: #1a1a1a;
+  --color-surface-container-highest: #262626;
+  
+  --color-primary: #3470ec;
+  --color-primary-container: #0055d1;
+  
+  --color-on-surface: #f5f5f5;
+  --color-on-surface-variant: #a1a1a1;
+
+  --font-display: var(--font-manrope), sans-serif;
+  --font-body: var(--font-inter), sans-serif;
+
+  --radius-xl: 1.5rem;
+  --radius-2xl: 2.5rem;
+}
+
+@layer base {
+  :root {
+    --background: #0a0a0a;
+    --foreground: #f5f5f5;
+  }
+}
+
+body {
+  @apply bg-surface text-on-surface font-body antialiased selection:bg-primary/30;
+}
+
+.font-display { font-family: var(--font-manrope), sans-serif; }
+.font-body { font-family: var(--font-inter), sans-serif; }
+
+.cta-gradient {
+  background: linear-gradient(135deg, #0055d1 0%, #3470ec 100%);
+}
+
+.no-border {
+  border: none !important;
+}
+
+.shadow-ambient {
+  box-shadow: 0 32px 64px -16px rgba(0, 0, 0, 0.8);
+}
+
+.glass-panel {
+  @apply bg-surface-container-lowest/80 backdrop-blur-3xl;
+}
