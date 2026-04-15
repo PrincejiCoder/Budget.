@@ -10,6 +10,7 @@ import { TransactionModal } from "@/components/dashboard/transaction-modal";
 import { TransactionDetailModal } from "@/components/dashboard/transaction-detail-modal";
 import { DeleteConfirmationModal } from "@/components/dashboard/delete-confirmation-modal";
 import { AIAssistant } from "@/components/dashboard/ai-assistant";
+import { BudgetProgressList } from "@/components/dashboard/budget-progress-list";
 import { useRouter } from "next/navigation";
 import { toast } from "sonner";
 
@@ -154,15 +155,19 @@ export default function DashboardPage() {
           </div>
         </div>
 
-        <div className="max-w-4xl pt-8">
-          <TransactionList 
-            transactions={transactions} 
-            loading={loading} 
-            onRefresh={fetchData}
-            onEdit={handleEdit}
-            onView={handleView}
-            onDelete={handleDeleteClick}
-          />
+        <div className="space-y-12">
+          <BudgetProgressList />
+          
+          <div className="max-w-4xl pt-8">
+            <TransactionList 
+              transactions={transactions} 
+              loading={loading} 
+              onRefresh={fetchData}
+              onEdit={handleEdit}
+              onView={handleView}
+              onDelete={handleDeleteClick}
+            />
+          </div>
         </div>
       </div>
       

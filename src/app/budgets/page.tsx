@@ -55,25 +55,27 @@ export default function BudgetsPage() {
           ) : budgets.length === 0 ? (
             <div className="col-span-full py-24 flex flex-col items-center justify-center text-center opacity-50">
               <div className="w-16 h-px bg-on-surface-variant/50 mb-6" />
-              <p className="text-on-surface-variant font-display text-xl uppercase tracking-[0.3em] font-bold">There is nothing here</p>
-              <p className="text-on-surface-variant/50 text-[10px] uppercase tracking-widest mt-4 font-bold">Add a budget to get started.</p>
+              <p className="text-on-surface-variant font-display text-xl uppercase tracking-[0.3em] font-bold">No active budgets</p>
+              <p className="text-on-surface-variant/50 text-[10px] uppercase tracking-widest mt-4 font-bold">Set a category limit in the dashboard or here.</p>
               <div className="w-16 h-px bg-on-surface-variant/50 mt-6" />
             </div>
           ) : (
             budgets.map((budget) => {
-              const spent = 0; // In a real app, calculate this from transactions
-              const percent = Math.min((spent / budget.limit_amount) * 100, 100);
+              const spent = 0; // Ideally, we'd fetch this similar to BudgetProgressList
+              const limit = Number(budget.amount) || 0;
+              const percent = limit > 0 ? Math.min((spent / limit) * 100, 100) : 0;
+              
               return (
                 <div key={budget.id} className="bg-surface-container-low p-10 rounded-[2.5rem] space-y-8 group hover:bg-surface-container-low/80 transition-all">
                   <div className="flex justify-between items-start">
                     <div>
-                      <h3 className="font-display text-2xl font-bold">{budget.category_name}</h3>
+                      <h3 className="font-display text-2xl font-bold">{budget.category}</h3>
                       <p className="text-on-surface-variant text-[10px] font-bold uppercase tracking-widest mt-1">
-                        Monthly Limit
+                        {budget.month} Limit
                       </p>
                     </div>
                     <div className="text-right">
-                      <span className="text-3xl font-display font-bold">{format(budget.limit_amount)}</span>
+                      <span className="text-3xl font-display font-bold">{format(limit)}</span>
                     </div>
                   </div>
 

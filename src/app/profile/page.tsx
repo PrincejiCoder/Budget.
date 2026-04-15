@@ -3,7 +3,7 @@
 import { DashboardLayout } from "@/components/layout/dashboard-layout";
 import { supabase } from "@/lib/supabase";
 import { useRouter } from "next/navigation";
-import { LogOut, User, Settings, Shield, Globe } from "lucide-react";
+import { LogOut, User, Settings, Shield, Globe, Archive } from "lucide-react";
 import { useCurrency } from "@/context/currency-context";
 
 export default function ProfilePage() {
@@ -75,11 +75,13 @@ export default function ProfilePage() {
           {/* Other Options */}
           <div className="bg-surface-container-low rounded-[2.5rem] overflow-hidden">
             {[
+              { label: "Budget Archive", icon: Archive, onClick: () => router.push("/profile/archive") },
               { label: "Security & Privacy", icon: Shield },
               { label: "Notification Settings", icon: Settings },
             ].map((item) => (
               <button 
                 key={item.label}
+                onClick={item.onClick}
                 className="w-full flex items-center justify-between p-8 hover:bg-surface-container-highest/20 transition-colors border-b border-white/5 last:border-0"
               >
                 <div className="flex items-center gap-6">

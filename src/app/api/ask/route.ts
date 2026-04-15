@@ -225,7 +225,7 @@ export async function POST(req: NextRequest) {
       }),
     });
 
-    const aiData = await response.json();
+    const aiData = await response.json() as { choices: Array<{ message: { content: string } }> };
     const rawContent = aiData.choices?.[0]?.message?.content?.trim();
     
     if (!rawContent) {
@@ -278,7 +278,7 @@ export async function POST(req: NextRequest) {
     }
 
     // Handle specific intents
-    let result: any = null;
+    let result: number | Record<string, any> | any[] | null = null;
     const { data, error } = await dbQuery;
 
     if (error) throw error;
@@ -287,12 +287,12 @@ export async function POST(req: NextRequest) {
       case 'total_spending':
       case 'total_income':
       case 'category_spending':
-        const sum = data?.reduce((acc: number, curr: any) => acc + Number(curr.amount), 0) || 0;
+        const sum = data?.reduce((acc: number, curr: Record<string, any>) => acc + Number(curr.amount), 0) || 0;
         result = { value: sum, count: data?.length };
         break;
       
       case 'average_spending':
-        const avgSum = data?.reduce((acc: number, curr: any) => acc + Number(curr.amount), 0) || 0;
+        const avgSum = data?.reduce((acc: number, curr: Record<string, any>) => acc + Number(curr.amount), 0) || 0;
         const avg = data?.length ? avgSum / data.length : 0;
         result = { value: avg, count: data?.length };
         break;

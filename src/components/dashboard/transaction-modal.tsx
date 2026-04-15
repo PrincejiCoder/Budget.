@@ -31,6 +31,7 @@ export function TransactionModal({ isOpen, onClose, onSuccess, initialData }: Tr
   const [notes, setNotes] = useState(""); // Additional details
   const [extraFields, setExtraFields] = useState<{ key: string; value: string }[]>([]);
   const [loading, setLoading] = useState(false);
+  const [budgetInfo, setBudgetInfo] = useState<{ limit: number; spent: number } | null>(null);
 
   const [customCategories, setCustomCategories] = useState<{ income: string[], expense: string[] }>({
     income: [],
@@ -103,6 +104,58 @@ export function TransactionModal({ isOpen, onClose, onSuccess, initialData }: Tr
       setCategory(type === "income" ? "Salary" : "Food");
     }
   }, [type, initialData, isCustomCategory, isOpen]);
+
+  const fetchBudgetInfo = useCallback(async () => {
+    if (type !== "expense" || !category || !isOpen) {
+      setBudgetInfo(null);
+      return;
+    }
+
+    try {
+      const { data: { user } } = await supabase.auth.getUser();
+      if (!user) return;
+
+      const currentMonth = new Date().toISOString().slice(0, 7);
+
+      // Fetch budget for this category
+      const { data: budget } = await supabase
+        .from("budgets")
+        .select("amount")
+        .eq("user_id", user.id)
+        .eq("category", category)
+        .eq("month", currentMonth)
+        .eq("status", "active")
+        .single();
+
+      if (!budget) {
+        setBudgetInfo(null);
+        return;
+      }
+
+      // Fetch current month's spent for this category
+      const { data: txs } = await supabase
+        .from("transactions")
+        .select("amount")
+        .eq("user_id", user.id)
+        .eq("type", "expense")
+        .eq("category", category)
+        .gte("created_at", `${currentMonth}-01`);
+
+      // If editing, subtract current transaction amount
+      let spent = (txs || []).reduce((acc, t) => acc + Number(t.amount), 0);
+      if (initialData && initialData.category === category && initialData.type === 'expense') {
+        spent -= Number(initialData.amount);
+      }
+
+      setBudgetInfo({ limit: Number(budget.amount), spent });
+    } catch (err) {
+      console.error("Budget info fetch error:", err);
+    }
+  }, [type, category, isOpen, initialData]);
+
+  useEffect(() => {
+    fetchBudgetInfo();
+  }, [fetchBudgetInfo]);
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -306,6 +359,39 @@ export function TransactionModal({ isOpen, onClose, onSuccess, initialData }: Tr
                         </>
                       )}
                     </div>
+                    {budgetInfo && (
+                      <motion.div 
+                        initial={{ opacity: 0, height: 0 }}
+                        animate={{ opacity: 1, height: "auto" }}
+                        className="px-1 pt-2 space-y-2"
+                      >
+                        <div className="flex justify-between items-center text-[10px] font-black uppercase tracking-widest">
+                          <span className={cn(
+                            (budgetInfo.spent + (parseFloat(amount) || 0)) > budgetInfo.limit ? "text-red-500" : "text-primary"
+                          )}>
+                            Budget Left: {currency}{(Number(budgetInfo.limit - budgetInfo.spent - (parseFloat(amount) || 0)) || 0).toLocaleString()}
+                          </span>
+                          <span className="text-on-surface-variant/40">
+                            Limit: {currency}{(Number(budgetInfo.limit) || 0).toLocaleString()}
+                          </span>
+                        </div>
+                        <div className="h-1 w-full bg-surface-container-high rounded-full overflow-hidden">
+                          <div 
+                            className="h-full bg-on-surface-variant/10 absolute left-0 top-0 rounded-full transition-all duration-300"
+                            style={{ width: `${Math.min((budgetInfo.spent / budgetInfo.limit) * 100, 100)}%` }}
+                          />
+                          <div 
+                            className={cn(
+                              "h-full relative rounded-full transition-all duration-300",
+                              (budgetInfo.spent + (parseFloat(amount) || 0)) > budgetInfo.limit ? "bg-red-500 shadow-[0_0_8px_rgba(239,68,68,0.5)]" : "bg-primary shadow-[0_0_8px_rgba(var(--primary-rgb),0.5)]"
+                            )}
+                            style={{ 
+                              width: `${Math.min(((budgetInfo.spent + (parseFloat(amount) || 0)) / budgetInfo.limit) * 100, 100)}%`,
+                            }}
+                          />
+                        </div>
+                      </motion.div>
+                    )}
                   </div>
 
                   <div className="space-y-2">
